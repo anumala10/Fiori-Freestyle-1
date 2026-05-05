@@ -1,0 +1,31 @@
+{
+  "Invoices": [
+    {
+      "InvoiceId": "INV-1001",
+      "Vendor": "ABC Supplies",
+      "Amount": 1250,
+      "Currency": "USD",
+      "DueDate": "2026-05-15",
+      "Status": "Pending",
+      "State": "Warning"
+    },
+    {
+      "InvoiceId": "INV-1002",
+      "Vendor": "Northwind Traders",
+      "Amount": 870,
+      "Currency": "USD",
+      "DueDate": "2026-05-17",
+      "Status": "Pending",
+      "State": "Warning"
+    },
+    {
+      "InvoiceId": "INV-1003",
+      "Vendor": "Global Office Co",
+      "Amount": 4320,
+      "Currency": "USD",
+      "DueDate": "2026-05-20",
+      "Status": "Approved",
+      "State": "Success"
+    }
+  ]
+}

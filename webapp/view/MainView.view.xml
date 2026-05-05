@@ -1,0 +1,88 @@
+<mvc:View controllerName="demo.demo.controller.MainView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+      <Page id="page" title="Invoice Approvals">
+        <content>
+            <VBox id="mainBox" class="sapUiSmallMargin">
+                <Toolbar id="mainToolbar">
+                    <Title id="pageTitle" text="Pending Invoices" level="H3" />
+                    <ToolbarSpacer id="toolbarSpacer" />
+                    <SearchField
+                        id="searchField"
+                        width="18rem"
+                        placeholder="Search by vendor or invoice"
+                        liveChange="onSearch" />
+                    <Button
+                        id="resetButton"
+                        text="Reset"
+                        press="onReset"
+                        class="sapUiTinyMarginBegin" />
+                </Toolbar>
+
+                <Table
+                    id="invoiceTable"
+                    items="{invoice>/Invoices}"
+                    mode="SingleSelectLeft"
+                    selectionChange="onSelectionChange"
+                    growing="true"
+                    class="sapUiSmallMarginTop">
+
+                    <columns>
+                        <Column id="colInvoice">
+                            <Text id="txtInvoice" text="Invoice" />
+                        </Column>
+                        <Column id="colAmount">
+                            <Text id="txtAmount" text="Amount" />
+                        </Column>
+                        <Column id="colDueDate">
+                            <Text id="txtDueDate" text="Due Date" />
+                        </Column>
+                        <Column id="colStatus">
+                            <Text id="txtStatus" text="Status" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="invoiceRow">
+                            <cells>
+                                <ObjectIdentifier
+                                    id="invoiceIdentifier"
+                                    title="{invoice>InvoiceId}"
+                                    text="{invoice>Vendor}" />
+                                <ObjectNumber
+                                    id="invoiceAmount"
+                                    number="{invoice>Amount}"
+                                    unit="{invoice>Currency}" />
+                                <Text
+                                    id="invoiceDueDate"
+                                    text="{invoice>DueDate}" />
+                                <ObjectStatus
+                                    id="invoiceStatus"
+                                    text="{invoice>Status}"
+                                    state="{invoice>State}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <footer>
+            <OverflowToolbar id="footerToolbar">
+                <ToolbarSpacer id="footerSpacer" />
+                <Button
+                    id="approveButton"
+                    text="Approve"
+                    type="Emphasized"
+                    enabled="{ui>/canApprove}"
+                    press="onApprove" />
+                <Button
+                    id="rejectButton"
+                    text="Reject"
+                    type="Reject"
+                    enabled="{ui>/canReject}"
+                    press="onReject" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
